@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Plate Recipes — Easy 20-Minute Dinners &amp; Comfort Food</title>
+  <meta name="description" content="Easy weeknight dinners, 20-minute meals, and better-than-takeout comfort food recipes plus instant PDF cookbooks." />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="./products.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Daily Plate Recipes</a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Recipes</a>
+        <a href="https://payhip.com/DailyPlateRecipes" target="_blank" rel="noopener">Cookbooks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-layout">
+    <section>
+      <div class="hero-box" style="text-align:left; padding: 8px 0 20px;">
+        <span class="pill">Easy Weeknight Dinners</span>
+        <h1 style="font-size:1.95rem;">Simple, Cozy &amp; Fast Home Cooking</h1>
+        <p style="margin:0;">Every recipe below takes minimal prep and uses everyday pantry ingredients.</p>
+      </div>
+
+      <!-- Auto-injected Product #1 (Free Playbook) -->
+      <div data-product-slot="free-inline"></div>
+
+      <section id="posts-grid" class="posts-grid">
+        <div class="empty-state">Loading recipes...</div>
+      </section>
+
+      <!-- Auto-injected Product #2 (Paid Cookbook with PayPal Checkout) -->
+      <div data-product-slot="paid-inline"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="widget" data-product-slot="paid-sidebar"></div>
+      <div class="widget" data-product-slot="free-sidebar"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Daily Plate Recipes &middot; Instant PDF Delivery via Payhip &amp; PayPal</p>
+    </div>
+  </footer>
+
+  <script>
+    (async function loadRecipes() {
+      const grid = document.getElementById('posts-grid');
+      try {
+        const res = await fetch('./posts.json?t=' + Date.now());
+        const posts = await res.json();
+        if (!Array.isArray(posts) || posts.length === 0) {
+          grid.innerHTML = '<div class="empty-state">Fresh recipes are on the way! Run Workflow 05 in n8n to publish your first recipe page.</div>';
+          return;
+        }
+        grid.innerHTML = posts.map((p) => `
+          <article class="post-card">
+            <a class="post-thumb" href="./posts/${p.slug}.html">
+              <img src="./images/${p.slug}.png" alt="${esc(p.title)}" loading="lazy" />
+            </a>
+            <div class="post-body">
+              <span class="badge">${esc(p.category || 'Easy Dinner')}</span>
+              <h3><a href="./posts/${p.slug}.html">${esc(p.title)}</a></h3>
+              <p>${esc(p.description || '')}</p>
+            </div>
+          </article>
+        `).join('');
+      } catch {
+        grid.innerHTML = '<div class="empty-state">Unable to load recipes right now.</div>';
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+    })();
+  </script>
+</body>
+</html>
