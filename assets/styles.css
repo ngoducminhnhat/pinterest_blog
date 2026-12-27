@@ -443,3 +443,12 @@ img { max-width: 100%; display: block; }
   .brand { font-size: 1.05rem; }
   .nav-links { gap: 14px; font-size: 0.86rem; }
 }
+
+/* Recipe home: both columns start and end on the same line, with one spacing value */
+.home-layout { gap: 20px; }
+.home-layout > .hero-box { grid-column: 1 / -1; }
+.home-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.home-main .product-promo-box { margin: 0; }
+.home-main > [data-product-slot="paid-inline"] { flex: 1; display: flex; flex-direction: column; }
+.home-main > [data-product-slot="paid-inline"] > .product-promo-box { flex: 1; }
+.home-layout .sidebar-product img { aspect-ratio: auto; height: 151px; }
