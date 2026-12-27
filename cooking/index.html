@@ -63,17 +63,20 @@
         grid.innerHTML = posts.map((p) => `
           <article class="post-card">
             <a class="post-thumb" href="./posts/${p.slug}.html">
-              <img src="./images/${p.slug}.png" alt="${esc(p.title)}" loading="lazy" />
+              <img src="./images/${p.slug}.png" alt="${esc(clean(p.title))}" loading="lazy" />
             </a>
             <div class="post-body">
               <span class="badge">${esc(p.category || 'Easy Dinner')}</span>
-              <h3><a href="./posts/${p.slug}.html">${esc(p.title)}</a></h3>
+              <h3><a href="./posts/${p.slug}.html">${esc(clean(p.title))}</a></h3>
               <p>${esc(p.description || '')}</p>
             </div>
           </article>
         `).join('');
       } catch {
         grid.innerHTML = '<div class="empty-state">Unable to load recipes right now.</div>';
+      }
+      function clean(t) {
+        return String(t || '').replace(/\s*\|\s*Daily Plate Recipes\s*$/i, '');
       }
       function esc(s) {
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

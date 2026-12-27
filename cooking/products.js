@@ -95,3 +95,39 @@
     el.innerHTML = renderSidebarBox(PRODUCTS.paid, true);
   });
 })();
+
+/* Recipe page helpers: "Jump to Recipe" link and related recipes */
+(function initRecipeExtras() {
+  const card = document.querySelector('.article-card');
+  if (!card) return;
+
+  const meta = card.querySelector('.meta');
+  const start = [...card.querySelectorAll('.article-content h2')].find((h) => /ingredient/i.test(h.textContent));
+  if (meta && start) {
+    start.id = 'recipe-start';
+    const link = document.createElement('a');
+    link.className = 'jump-link';
+    link.href = '#recipe-start';
+    link.textContent = 'Jump to Recipe \u2193';
+    meta.after(link);
+  }
+
+  fetch('../posts.json?t=' + Math.floor(Date.now() / 300000))
+    .then((res) => (res.ok ? res.json() : []))
+    .then((posts) => {
+      const others = posts
+        .filter((p) => !window.location.pathname.includes(p.slug))
+        .slice(0, 3);
+      if (!others.length) return;
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const section = document.createElement('section');
+      section.className = 'related-section';
+      section.innerHTML = '<h2>You Might Also Like</h2><div class="related-grid">' + others.map((p) => {
+        const title = esc(String(p.title || '').replace(/\s*\|\s*Daily Plate Recipes\s*$/i, ''));
+        const slug = encodeURIComponent(p.slug);
+        return `<a href="./${slug}.html"><img src="../images/${slug}.png" alt="${title}" loading="lazy" /><span>${title}</span></a>`;
+      }).join('') + '</div>';
+      card.appendChild(section);
+    })
+    .catch(() => {});
+})();
