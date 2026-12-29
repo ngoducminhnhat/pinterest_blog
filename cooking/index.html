@@ -64,7 +64,7 @@
         grid.innerHTML = posts.map((p) => `
           <article class="post-card">
             <a class="post-thumb" href="./posts/${p.slug}.html">
-              <img src="./images/${p.slug}.png" alt="${esc(clean(p.title))}" loading="lazy" />
+              <img src="./images/${p.image || p.slug + ".png"}" alt="${esc(clean(p.title))}" loading="lazy" />
             </a>
             <div class="post-body">
               <span class="badge">${esc(p.category || 'Easy Dinner')}</span>

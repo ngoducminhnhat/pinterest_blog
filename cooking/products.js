@@ -125,7 +125,7 @@
       section.innerHTML = '<h2>You Might Also Like</h2><div class="related-grid">' + others.map((p) => {
         const title = esc(String(p.title || '').replace(/\s*\|\s*Daily Plate Recipes\s*$/i, ''));
         const slug = encodeURIComponent(p.slug);
-        return `<a href="./${slug}.html"><img src="../images/${slug}.png" alt="${title}" loading="lazy" /><span>${title}</span></a>`;
+        return `<a href="./${slug}.html"><img src="../images/${encodeURIComponent(p.image || p.slug + '.png')}" alt="${title}" loading="lazy" /><span>${title}</span></a>`;
       }).join('') + '</div>';
       card.appendChild(section);
     })

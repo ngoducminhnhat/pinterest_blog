@@ -1,5 +1,61 @@
 [
   {
+    "slug": "honey-garlic-chicken-thighs",
+    "title": "Sticky Honey Garlic Chicken Thighs",
+    "description": "Crispy chicken thighs glazed in a sticky honey garlic sauce, all from one skillet.",
+    "category": "Weeknight Dinner",
+    "publishedAt": "2026-12-29T03:31:28.021913Z",
+    "image": "honey-garlic-chicken-thighs.jpg"
+  },
+  {
+    "slug": "one-pan-sausage-and-vegetables",
+    "title": "One-Pan Sausage and Vegetables",
+    "description": "Smoked sausage and colorful vegetables roasted on one sheet pan for an easy weeknight dinner.",
+    "category": "One-Pan Dinner",
+    "publishedAt": "2026-12-29T03:31:06.128380Z",
+    "image": "one-pan-sausage-and-vegetables.jpg"
+  },
+  {
+    "slug": "garlic-butter-shrimp-rice",
+    "title": "20-Minute Garlic Butter Shrimp Rice",
+    "description": "Buttery garlic shrimp over fluffy rice with lemon and parsley, ready in about 20 minutes.",
+    "category": "20-Min Dinner",
+    "publishedAt": "2026-12-29T03:30:43.651693Z",
+    "image": "garlic-butter-shrimp-rice.jpg"
+  },
+  {
+    "slug": "creamy-tuscan-chicken-pasta",
+    "title": "Creamy Tuscan Chicken Pasta",
+    "description": "Juicy chicken and pasta in a creamy garlic parmesan sauce with sun-dried tomatoes and spinach.",
+    "category": "Comfort Food",
+    "publishedAt": "2026-12-29T03:30:19.961379Z",
+    "image": "creamy-tuscan-chicken-pasta.jpg"
+  },
+  {
+    "slug": "chocolate-chip-skillet-cookie",
+    "title": "Gooey Chocolate Chip Skillet Cookie",
+    "description": "A warm, gooey chocolate chip cookie baked in one skillet. Add a scoop of ice cream and dig in.",
+    "category": "Dessert",
+    "publishedAt": "2026-12-29T03:29:56.665337Z",
+    "image": "chocolate-chip-skillet-cookie.jpg"
+  },
+  {
+    "slug": "pantry-tomato-white-bean-pasta",
+    "title": "Pantry Tomato White Bean Pasta",
+    "description": "A cozy tomato and white bean pasta made almost entirely from pantry staples.",
+    "category": "Budget Dinner",
+    "publishedAt": "2026-12-29T03:29:27.877915Z",
+    "image": "pantry-tomato-white-bean-pasta.jpg"
+  },
+  {
+    "slug": "cheesy-buffalo-chicken-dip",
+    "title": "Easy Cheesy Buffalo Chicken Dip",
+    "description": "Creamy, spicy buffalo chicken dip with melty cheese. A simple game day appetizer for tortilla chips.",
+    "category": "Game Day",
+    "publishedAt": "2026-12-29T03:29:06.734497Z",
+    "image": "cheesy-buffalo-chicken-dip.jpg"
+  },
+  {
     "slug": "20-minute-mongolian-beef-bowl-recipe-20261226",
     "title": "20-Minute Mongolian Beef Bowl (Better Than Takeout!)",
     "description": "Make the best 20-minute Mongolian beef bowl at home! Tender steak coated in a savory garlic-ginger sauce served over warm rice.",
